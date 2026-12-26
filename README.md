@@ -69,6 +69,11 @@ history reads from a CDN or cache; move commentary to one worker with its own qu
 - Chat and "Ask" need a login. Reading balls and the socket are public.
 - A second instance can serve predictions, chat and `simulate`; only one runs the timer.
 
+## Bonus
+
+- Voice "Ask the match" (microphone button on the Ask tab, tested in Chrome)
+- PWA that shows the last scorecard offline
+
 ## Not done
 
 Wicket push notifications. Login attempts are not rate limited.
