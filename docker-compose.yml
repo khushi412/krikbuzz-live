@@ -1,0 +1,33 @@
+x-app: &app
+  build: .
+  restart: unless-stopped
+  depends_on:
+    db: { condition: service_healthy }
+    redis: { condition: service_started }
+x-env: &env
+  DATABASE_URL: postgresql://krik:krik@db:5432/krik
+  REDIS_URL: redis://redis:6379
+  JWT_SECRET: ${JWT_SECRET:-local-dev-secret-change-me}
+  ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+  ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+  LLM_BASE_URL: ${LLM_BASE_URL:-}
+  LLM_API_KEY: ${LLM_API_KEY:-}
+  LLM_MODEL: ${LLM_MODEL:-}
+
+services:
+  db:
+    image: postgres:17
+    environment: { POSTGRES_USER: krik, POSTGRES_PASSWORD: krik, POSTGRES_DB: krik }
+    healthcheck: { test: ['CMD-SHELL', 'pg_isready -U krik'], interval: 3s, retries: 20 }
+  redis:
+    image: redis:7
+  app1:
+    <<: *app
+    environment: *env
+    ports: ['8080:8080']
+  app2:
+    <<: *app
+    environment:
+      <<: *env
+      SIMULATOR_ENABLED: 'false'
+    ports: ['8081:8080']
