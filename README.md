@@ -3,7 +3,36 @@
 Real-time cricket match centre: live scoreboard, predictions, leaderboard, fan chat and "Ask the match".
 Node 22 + Express + ws, React (Vite), Postgres, optional Redis and any OpenAI-compatible LLM.
 
+**Live:** https://krikbuzz-live-389z.onrender.com · **Design:** [ARCHITECTURE.md](ARCHITECTURE.md)
+
+## Test logins
+
+Demo accounts for evaluation only.
+
+| Role | Email | Password |
+|---|---|---|
+| Fan | demo-fan@krikbuzz.test | KrikFan-2027 |
+| Admin | demo-admin@krikbuzz.test | KrikAdmin-2027 |
+
+## Feature status
+
+| Item | Status |
+|---|---|
+| M1 Auth and roles | Done, covered by contract tests |
+| M2 Sequenced live feed and scoreboard | Done, covered by tests |
+| M3 Realtime fan-out and replay | Done; 50-client script passed on the live link |
+| M4 Predictions and leaderboard | Done, covered by tests |
+| M5 Chat, rate limit, moderation | Done; tests cover the word list and rate limit, not the model |
+| M6 AI commentary and "Ask" | Done; falls back to templates and keywords when the model is unavailable or rate limited |
+| M7 Responsive UI and states | Done |
+| G1 Redis pub/sub across 2 instances | Done, tested locally; the live deployment is one instance |
+| G2 Innings summary with 3 highlights | Implemented, no automated test |
+| Voice "Ask" and offline scorecard | Implemented, see Bonus |
+| Wicket push notifications | Not done |
+
 ## Run
+
+See `.env.example` for all settings.
 
 ```bash
 cd web && npm ci && npm run build
@@ -59,7 +88,7 @@ in order: serialise once per ball instead of once per socket; run many hub insta
 balancer (Redis pub/sub is already in place); keep the recent balls in memory for replay; serve score and
 history reads from a CDN or cache; move commentary to one worker with its own queue.
 
-## Choices to check against the problem statement
+## Assumptions
 
 - Overs in the API are numbered from 1. Only the next over that has not started accepts predictions.
 - "3 points for the next one" means a neighbouring bucket.
@@ -77,3 +106,10 @@ history reads from a CDN or cache; move commentary to one worker with its own qu
 ## Not done
 
 Wicket push notifications. Login attempts are not rate limited.
+
+## AI usage log
+
+| Who | What |
+|---|---|
+| Claude (Anthropic, Claude Code) | Wrote the server, web client, tests, load script, Docker files and documentation from the problem statement |
+| Me | Ran the tests and the 50-client check, set up Groq, pushed to GitHub and deployed on Render |
